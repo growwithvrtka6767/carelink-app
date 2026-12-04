@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Connect - Senior Health & Volunteer Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Navigation & Role Switcher -->
+    <header class="bg-teal-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-teal-700 p-2 rounded-lg font-bold text-xl">
+                    <i class="fa-solid fa-hand-holding-medical"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold">ElderCare Connect</h1>
+                    <p class="text-xs text-teal-200">IoT Thermal Monitoring & Caregiver Network</p>
+                </div>
+            </div>
+            
+            <!-- Role Switcher Bar -->
+            <div class="mt-2 sm:mt-0 flex items-center space-x-2 bg-teal-800 px-3 py-1.5 rounded-lg">
+                <span class="text-xs text-teal-200 font-medium">Viewing as:</span>
+                <select id="roleSelector" onchange="switchRole(this.value)" class="bg-teal-900 text-white text-sm font-semibold rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-teal-400">
+                    <option value="patient">Senior Patient (Ramesh)</option>
+                    <option value="family" selected>Family Member (Priya)</option>
+                    <option value="doctor">Doctor (Dr. Anil)</option>
+                    <option value="volunteer">Volunteer (Rohan)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6">
+
+        <!-- ================= PATIENT VIEW ================= -->
+        <div id="view-patient" class="role-view hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200 text-center">
+                <div class="inline-block bg-green-100 text-green-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-3">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Status: Safe & Normal
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">Hello, Ramesh Sharma</h2>
+                <p class="text-slate-500 mt-1">Your Wi-Fi thermal sensor is active and watching over you.</p>
+
+                <!-- Giant SOS Button -->
+                <div class="my-8">
+                    <button onclick="triggerEmergency()" class="w-48 h-48 mx-auto bg-red-600 hover:bg-red-700 text-white rounded-full shadow-lg flex flex-col items-center justify-center transition transform hover:scale-105 active:scale-95 focus:outline-none border-8 border-red-200">
+                        <i class="fa-solid fa-bell text-5xl mb-2 animate-bounce"></i>
+                        <span class="text-xl font-bold tracking-wider">NEED HELP</span>
+                        <span class="text-xs text-red-100 mt-1">Press to alert family</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-slate-700 mb-1"><i class="fa-solid fa-pills text-teal-600 mr-2"></i> Today's Medicines</h3>
+                        <p class="text-sm text-slate-600">Morning: BP Tablet (Taken at 8:30 AM)</p>
+                        <p class="text-sm text-slate-600 mt-1">Evening: Sugar Control (Due at 7:30 PM)</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-slate-700 mb-1"><i class="fa-solid fa-user-shield text-teal-600 mr-2"></i> Assigned Volunteer</h3>
+                        <p class="text-sm text-slate-600">Rohan Kumar visiting today at 6:00 PM</p>
+                        <p class="text-xs text-teal-600 mt-1">Phone: +91-9876543213</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FAMILY MEMBER VIEW ================= -->
+        <div id="view-family" class="role-view space-y-6">
+            <!-- Alert Banner (Dynamic) -->
+            <div id="familyAlertBanner" class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="text-amber-500 text-2xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <h4 class="font-bold text-amber-800">Thermal Sensor Notice</h4>
+                        <p class="text-sm text-amber-700">Bedroom sensor recorded: No movement for 90 minutes during daytime (14:30).</p>
+                    </div>
+                </div>
+                <button onclick="dismissAlert()" class="text-xs bg-amber-200 hover:bg-amber-300 text-amber-900 font-semibold px-3 py-1.5 rounded-lg">Acknowledge</button>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left 2 Cols: Sensor Feed & Reports -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Wi-Fi Thermal Sensor Live Card -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-wifi text-teal-600 mr-2"></i> Wi-Fi Thermal Sensor Feed</h3>
+                            <span class="bg-green-100 text-green-700 text-xs px-2.5 py-1 rounded-full font-semibold animate-pulse">Live Connected</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 uppercase tracking-wider">Living Room Sensor</span>
+                                <p class="text-lg font-bold text-slate-800 mt-1">Normal Activity</p>
+                                <p class="text-xs text-slate-500 mt-1">Last movement: 4 minutes ago</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs text-slate-500 uppercase tracking-wider">Bedroom Sensor</span>
+                                <p class="text-lg font-bold text-amber-600 mt-1">Inactivity Warning</p>
+                                <p class="text-xs text-slate-500 mt-1">Last movement: 90 mins ago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Reports Hub -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-file-medical text-teal-600 mr-2"></i> Doctor's Reports & Prescriptions</h3>
+                            <span class="text-xs text-slate-500">Linked Patient: Ramesh Sharma</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-teal-50 transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-teal-100 text-teal-700 p-2 rounded-lg"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-slate-800">Blood Pressure & Sugar Check</h4>
+                                        <p class="text-xs text-slate-500">Dr. Anil Verma • Dec 1, 2026</p>
+                                    </div>
+                                </div>
+                                <a href="#" onclick="alert('Opening medical report PDF...')" class="text-teal-600 hover:text-teal-800 text-sm font-semibold">View PDF</a>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-teal-50 transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-teal-100 text-teal-700 p-2 rounded-lg"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-slate-800">Routine ECG & Lipid Profile</h4>
+                                        <p class="text-xs text-slate-500">Dr. Anil Verma • Nov 15, 2026</p>
+                                    </div>
+                                </div>
+                                <a href="#" onclick="alert('Opening medical report PDF...')" class="text-teal-600 hover:text-teal-800 text-sm font-semibold">View PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Col: Volunteer Dispatch & Wallet -->
+                <div class="space-y-6">
+                    <!-- Wallet & Payout Card -->
+                    <div class="bg-teal-700 text-white rounded-2xl shadow-sm p-6">
+                        <span class="text-xs text-teal-200 uppercase tracking-wider">Family Care Wallet</span>
+                        <div class="text-3xl font-bold mt-1">₹1,500</div>
+                        <p class="text-xs text-teal-100 mt-2">Available for volunteer task rewards & assistance payouts.</p>
+                        <button onclick="addFunds()" class="mt-4 w-full bg-white text-teal-700 font-semibold py-2 rounded-xl text-sm hover:bg-teal-50 transition">Add Funds</button>
+                    </div>
+
+                    <!-- Assign Volunteer Card -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4"><i class="fa-solid fa-user-plus text-teal-600 mr-2"></i> Assign Local Volunteer</h3>
+                        <form onsubmit="assignVolunteer(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Task Description</label>
+                                <input type="text" id="taskDesc" placeholder="e.g., Check on parent & bring medicines" required class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Reward Payout (₹)</label>
+                                <input type="number" id="taskPayout" value="300" required class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+                            <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">Dispatch Volunteer</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= DOCTOR VIEW ================= -->
+        <div id="view-doctor" class="role-view hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                <h3 class="font-bold text-lg text-slate-800 mb-4"><i class="fa-solid fa-stethoscope text-teal-600 mr-2"></i> Doctor Consultation Portal</h3>
+                <form onsubmit="uploadReport(event)" class="space-y-4 max-w-xl">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Select Patient</label>
+                        <select class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            <option>Ramesh Sharma (Age 74)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Report Title</label>
+                        <input type="text" placeholder="e.g., Weekly Health Checkup & Prescription" required class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Doctor's Notes & Medication Instructions</label>
+                        <textarea rows="3" placeholder="Enter prescription notes..." class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Report File (PDF/Image)</label>
+                        <input type="file" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                    </div>
+                    <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">Upload Report to Family</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= VOLUNTEER VIEW ================= -->
+        <div id="view-volunteer" class="role-view hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800 mb-4"><i class="fa-solid fa-hands-holding-child text-teal-600 mr-2"></i> Available Help Requests</h3>
+                    <div id="taskList" class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded font-bold">₹300 Payout</span>
+                                    <span class="text-xs text-slate-500">Assigned by Priya Sharma</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 mt-1">Check on parent after thermal alert & bring medicines</h4>
+                                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Sector 21, Nearby Ramesh Sharma</p>
+                            </div>
+                            <button onclick="acceptTask(this)" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-4 py-2 rounded-xl text-sm transition whitespace-nowrap">Accept Task</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-slate-500 uppercase tracking-wider">Volunteer Earnings</span>
+                        <div id="volunteerEarnings" class="text-3xl font-bold text-teal-700 mt-1">₹600</div>
+                        <p class="text-xs text-slate-500 mt-2">Completed tasks: 2</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200">
+                        <button onclick="alert('Withdrawal request submitted to bank account!')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-sm transition">Withdraw Earnings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 text-center py-4 text-xs text-slate-500">
+        ElderCare Connect Platform • Free Open-Source Prototype for Senior Assistance & IoT Monitoring
+    </footer>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        function switchRole(role) {
+            document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById('view-' + role).classList.remove('hidden');
+        }
+
+        function triggerEmergency() {
+            alert('🚨 EMERGENCY SOS ACTIVATED! Push notification sent to Priya Sharma and nearest volunteers.');
+        }
+
+        function dismissAlert() {
+            document.getElementById('familyAlertBanner').style.display = 'none';
+            alert('Thermal sensor alert acknowledged.');
+        }
+
+        function assignVolunteer(event) {
+            event.preventDefault();
+            const desc = document.getElementById('taskDesc').value;
+            const payout = document.getElementById('taskPayout').value;
+            alert(`Successfully dispatched volunteer task: "${desc}" with ₹${payout} payout!`);
+            document.getElementById('taskDesc').value = '';
+        }
+
+        function acceptTask(btn) {
+            btn.parentElement.outerHTML = '<div class="p-4 bg-green-50 rounded-xl border border-green-200 text-green-800 text-sm font-semibold flex items-center justify-between"><span><i class="fa-solid fa-check mr-2"></i> Task Accepted! Proceed to location.</span><span class="text-xs bg-green-200 px-2 py-1 rounded">In Progress</span></div>';
+            let earnElem = document.getElementById('volunteerEarnings');
+            let current = parseInt(earnElem.innerText.replace('₹', ''));
+            earnElem.innerText = '₹' + (current + 300);
+            alert('Task accepted! Payout of ₹300 added upon completion.');
+        }
+
+        function uploadReport(event) {
+            event.preventDefault();
+            alert('Medical report and doctor notes successfully uploaded and shared with family members!');
+        }
+
+        function addFunds() {
+            alert('₹500 added to Family Care Wallet successfully!');
+        }
+    </script>
+</body>
+</html>
